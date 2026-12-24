@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Dark styles apply when someone picks dark, or when their device is dark and
+   they have not picked a theme. The theme script in layout.tsx sets data-theme. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Each colour is written once: light value first, dark value second. */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#f7f1e5, #171412);
+  --surface: light-dark(#eee5d3, #211d19);
+  --raised: light-dark(#fdf9f1, #2b2621);
+  --line: light-dark(#ddd0b8, #3d352d);
+  --ink: light-dark(#2b2723, #f1e9da);
+  --ink-soft: light-dark(#655c50, #b5ab9a);
+  --gold: light-dark(#b08d45, #d0ac66);
+  --gold-ink: light-dark(#765818, #d9b975);
+
+  /* The dark dial that holds the life spiral. It stays dark in both themes. */
+  --plate: light-dark(#27221d, #0e0c0a);
+  --plate-ink: #f4ecdc;
+  --plate-soft: #b9ae9b;
+  --plate-line: #4a4138;
+
+  --tint-rose: light-dark(#ecd9d3, #38292a);
+  --tint-sage: light-dark(#dde2d0, #272e24);
+
+  --cat-gold: #d0ac66;
+  --cat-rose: #d59c9a;
+  --cat-sage: #9db28d;
+  --cat-lavender: #ada3ca;
+  --cat-clay: #cf9169;
+  --cat-slate: #8fabb8;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-plate: var(--plate);
+  --color-plate-ink: var(--plate-ink);
+  --color-plate-soft: var(--plate-soft);
+  --color-plate-line: var(--plate-line);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-sage: var(--tint-sage);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw: draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
